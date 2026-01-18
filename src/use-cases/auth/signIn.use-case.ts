@@ -14,10 +14,7 @@ export class SignInUseCase {
     const user = await this.getUserByEmailUseCase.execute(email);
     const verifyPassword = await argon2.verify(user.password, password);
 
-
-    console.log(user.password, password, verifyPassword);
-
-    if (!user && !verifyPassword) {
+    if (!user || !verifyPassword) {
       throw new UnauthorizedException();
     }
 

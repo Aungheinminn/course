@@ -19,4 +19,3 @@ export class Lesson {
 
 export const LessonSchema = SchemaFactory.createForClass(Lesson);
 LessonSchema.index({ name: 1, module_id: 1 }, { unique: true });
-

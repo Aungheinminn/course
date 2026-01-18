@@ -3,7 +3,15 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { MongooseModule } from '@nestjs/mongoose';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { AuthModule, UserModule, ModuleModule, CourseModule, LessonModule } from 'src/api';
+import {
+  AuthModule,
+  UserModule,
+  ModuleModule,
+  CourseModule,
+  LessonModule,
+  QuizModule,
+  QuestionModule,
+} from 'src/api';
 import { DatabaseModule } from 'src/database/database.module';
 
 @Module({
@@ -26,6 +34,8 @@ import { DatabaseModule } from 'src/database/database.module';
     CourseModule,
     ModuleModule,
     LessonModule,
+    QuizModule,
+    QuestionModule,
     DatabaseModule,
   ],
   controllers: [AppController],

@@ -2,7 +2,14 @@ import { Module } from '@nestjs/common';
 import { LessonController } from './lesson.controller';
 import { DatabaseModule } from 'src/database/database.module';
 import { AuthModule } from '../auth/auth.module';
-import { CreateLessonUseCase, DeleteLessonUseCase, GetAllLessonsUseCase, GetLessonByIdUseCase, GetLessonsByModuleIdUseCase, UpdateLessonUseCase } from 'src/use-cases';
+import {
+  CreateLessonUseCase,
+  DeleteLessonUseCase,
+  GetAllLessonsUseCase,
+  GetLessonByIdUseCase,
+  GetLessonsByModuleIdUseCase,
+  UpdateLessonUseCase,
+} from 'src/use-cases';
 
 @Module({
   imports: [DatabaseModule, AuthModule],
@@ -13,7 +20,7 @@ import { CreateLessonUseCase, DeleteLessonUseCase, GetAllLessonsUseCase, GetLess
     GetLessonByIdUseCase,
     GetLessonsByModuleIdUseCase,
     UpdateLessonUseCase,
-    DeleteLessonUseCase
-  ]
+    DeleteLessonUseCase,
+  ],
 })
 export class LessonModule {}
