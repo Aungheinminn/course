@@ -6,6 +6,7 @@ import {
   Param,
   Post,
   Put,
+  Query,
   UseGuards,
 } from '@nestjs/common';
 import { AuthGuard } from 'src/common/guards/auth.guard';
@@ -15,27 +16,22 @@ import {
   GetAllQuizzesUseCase,
   GetQuizByIdUseCase,
   GetQuizzesByOwnerUseCase,
+  GetQuizzesByTagsUseCase,
   UpdateQuizUseCase,
-  AddQuestionToQuizUseCase,
-  RemoveQuestionFromQuizUseCase,
-  DuplicateQuizUseCase,
 } from 'src/use-cases/quiz';
 import { QuizCreateDto } from './dto/quiz-create.dto';
 import { QuizUpdateDto } from './dto/quiz-update.dto';
-import { AddQuestionDto } from './dto/add-question.dto';
 
 @Controller('quiz')
 export class QuizController {
   constructor(
     private createQuizUseCase: CreateQuizUseCase,
-    private getAllQuizzesUseCase: GetAllQuizzesUseCase,
+    private getAllQuizsUseCase: GetAllQuizzesUseCase,
     private getQuizByIdUseCase: GetQuizByIdUseCase,
-    private getQuizzesByOwnerUseCase: GetQuizzesByOwnerUseCase,
+    private getQuizsByOwnerUseCase: GetQuizzesByOwnerUseCase,
+    private getQuizsByTagsUseCase: GetQuizzesByTagsUseCase,
     private updateQuizUseCase: UpdateQuizUseCase,
     private deleteQuizUseCase: DeleteQuizUseCase,
-    private addQuestionToQuizUseCase: AddQuestionToQuizUseCase,
-    private removeQuestionFromQuizUseCase: RemoveQuestionFromQuizUseCase,
-    private duplicateQuizUseCase: DuplicateQuizUseCase,
   ) {}
 
   @UseGuards(AuthGuard)
@@ -47,13 +43,20 @@ export class QuizController {
   @UseGuards(AuthGuard)
   @Get()
   async findAll() {
-    return await this.getAllQuizzesUseCase.execute();
+    return await this.getAllQuizsUseCase.execute();
   }
 
   @UseGuards(AuthGuard)
   @Get('owner/:ownerId')
   async findByOwner(@Param('ownerId') ownerId: string) {
-    return await this.getQuizzesByOwnerUseCase.execute(ownerId);
+    return await this.getQuizsByOwnerUseCase.execute(ownerId);
+  }
+
+  @UseGuards(AuthGuard)
+  @Get('tags')
+  async findByTags(@Query('tags') tags: string) {
+    const tagsArray = tags.split(',').map(tag => tag.trim());
+    return await this.getQuizsByTagsUseCase.execute(tagsArray);
   }
 
   @UseGuards(AuthGuard)
@@ -72,23 +75,5 @@ export class QuizController {
   @Delete(':id')
   async delete(@Param('id') id: string) {
     return await this.deleteQuizUseCase.execute(id);
-  }
-
-  @UseGuards(AuthGuard)
-  @Post(':id/questions')
-  async addQuestion(@Param('id') id: string, @Body() addQuestionDto: AddQuestionDto) {
-    return await this.addQuestionToQuizUseCase.execute(id, addQuestionDto.questionId);
-  }
-
-  @UseGuards(AuthGuard)
-  @Delete(':id/questions/:questionId')
-  async removeQuestion(@Param('id') id: string, @Param('questionId') questionId: string) {
-    return await this.removeQuestionFromQuizUseCase.execute(id, questionId);
-  }
-
-  @UseGuards(AuthGuard)
-  @Post(':id/duplicate')
-  async duplicate(@Param('id') id: string) {
-    return await this.duplicateQuizUseCase.execute(id);
   }
 }

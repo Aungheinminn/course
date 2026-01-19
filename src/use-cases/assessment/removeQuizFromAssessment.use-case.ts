@@ -1,20 +1,23 @@
 import { Injectable } from '@nestjs/common';
-import { QuizRepository } from 'src/database/repositories/quiz.repository';
+import { AssessmentRepository } from 'src/database/repositories/assessment.repository';
 
 @Injectable()
-export class AddQuestionToQuizUseCase {
-  constructor(private quizRepository: QuizRepository) {}
+export class RemoveQuizFromAssessmentUseCase {
+  constructor(private assessmentRepository: AssessmentRepository) {}
 
-  async execute(quizId: string, questionId: string): Promise<{
+  async execute(
+    assessmentId: string,
+    quizId: string,
+  ): Promise<{
     success: boolean;
     message: string;
   }> {
     try {
-      await this.quizRepository.addQuestion(quizId, questionId);
-      
+      await this.assessmentRepository.removeQuiz(assessmentId, quizId);
+
       return {
         success: true,
-        message: 'Question added to quiz successfully',
+        message: 'Quiz removed from assessment successfully',
       };
     } catch (error) {
       if (error instanceof Error) {

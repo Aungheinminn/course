@@ -4,28 +4,49 @@ import { Types } from 'mongoose';
 @Schema({ timestamps: true })
 export class Quiz {
   @Prop({ type: String, required: true })
-  title: string;
+  content: string;
 
-  @Prop({ type: [Types.ObjectId], ref: 'Question', required: true })
-  questions: Types.ObjectId[];
+  @Prop({
+    type: String,
+    required: true,
+    enum: ['true-false', 'multi-choice', 'word-bank'],
+  })
+  type: string;
+
+  @Prop({
+    type: [
+      {
+        text: { type: String, required: true },
+        isCorrect: { type: Boolean, required: true, default: false },
+        order: { type: Number, required: false },
+      },
+    ],
+    required: true,
+  })
+  options: { text: string; isCorrect: boolean; order: number }[];
+
+  @Prop({ type: String, required: true })
+  explanation: string;
 
   @Prop({ type: Types.ObjectId, ref: 'User', required: true })
   owner: Types.ObjectId;
 
-  @Prop({
-    type: {
-      passing_score: { type: Number, required: true, default: 70 },
-    },
-    required: true,
-  })
-  settings: {
-    passing_score: number;
-  };
-
-  @Prop({ type: Boolean, required: true })
-  isPublished: boolean;
+  @Prop({ type: [String], required: true })
+  tags: string[];
 }
 
 export const QuizSchema = SchemaFactory.createForClass(Quiz);
 
-QuizSchema.index({ owner: 1, title: 1 }, { unique: true });
+QuizSchema.path('options').validate({
+  validator: function (options: { text: string; isCorrect: boolean }[]) {
+    const type = this.type;
+
+    if (type === 'true-false') {
+      return options.length === 2;
+    }
+    return options.length >= 2;
+  },
+  message: 'At least two options are required',
+});
+
+QuizSchema.index({ owner: 1, tags: 1 });

@@ -4,10 +4,10 @@ import { UserRepository } from 'src/database/repositories/user.repository';
 import {
   Image,
   ImageSchema,
-  Question,
-  QuestionSchema,
   Quiz,
   QuizSchema,
+  Assessment,
+  AssessmentSchema,
   User,
   UserSchema,
 } from 'src/database/schemas';
@@ -18,8 +18,8 @@ import { ModuleRepository } from 'src/database/repositories/module.repository';
 import { Lesson, LessonSchema } from './schemas/lesson.schema';
 import { LessonRepository } from './repositories/lesson.repository';
 import { ImageRepository } from 'src/database/repositories/image.repository';
+import { AssessmentRepository } from 'src/database/repositories/assessment.repository';
 import { QuizRepository } from 'src/database/repositories/quiz.repository';
-import { QuestionRepository } from 'src/database/repositories/question.repository';
 
 const schemas = [
   { name: User.name, schema: UserSchema },
@@ -27,8 +27,8 @@ const schemas = [
   { name: ModuleClass.name, schema: ModuleSchema },
   { name: Lesson.name, schema: LessonSchema },
   { name: Image.name, schema: ImageSchema },
+  { name: Assessment.name, schema: AssessmentSchema },
   { name: Quiz.name, schema: QuizSchema },
-  { name: Question.name, schema: QuestionSchema },
 ];
 const repositories = [
   UserRepository,
@@ -36,8 +36,8 @@ const repositories = [
   ModuleRepository,
   LessonRepository,
   ImageRepository,
+  AssessmentRepository,
   QuizRepository,
-  QuestionRepository,
 ];
 @Module({
   imports: [MongooseModule.forFeature(schemas)],

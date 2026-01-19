@@ -9,8 +9,8 @@ import {
   ModuleModule,
   CourseModule,
   LessonModule,
+  AssessmentModule,
   QuizModule,
-  QuestionModule,
 } from 'src/api';
 import { DatabaseModule } from 'src/database/database.module';
 
@@ -34,8 +34,8 @@ import { DatabaseModule } from 'src/database/database.module';
     CourseModule,
     ModuleModule,
     LessonModule,
+    AssessmentModule,
     QuizModule,
-    QuestionModule,
     DatabaseModule,
   ],
   controllers: [AppController],

@@ -49,10 +49,9 @@ export class Course {
   modules: Types.ObjectId[];
 
   @Factory(() => [])
-  @Prop({ type: Types.ObjectId, ref: 'Quiz' })
-  quizzes: Types.ObjectId;
+  @Prop({ type: Types.ObjectId, ref: 'Assessment' })
+  assessments: Types.ObjectId;
 }
 
 export const CourseSchema = SchemaFactory.createForClass(Course);
 CourseSchema.index({ name: 1, instructor_id: 1 }, { unique: true });
-

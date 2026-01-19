@@ -8,10 +8,8 @@ import {
   GetAllQuizzesUseCase,
   GetQuizByIdUseCase,
   GetQuizzesByOwnerUseCase,
+  GetQuizzesByTagsUseCase,
   UpdateQuizUseCase,
-  AddQuestionToQuizUseCase,
-  RemoveQuestionFromQuizUseCase,
-  DuplicateQuizUseCase,
 } from 'src/use-cases/quiz';
 
 @Module({
@@ -22,11 +20,9 @@ import {
     GetAllQuizzesUseCase,
     GetQuizByIdUseCase,
     GetQuizzesByOwnerUseCase,
+    GetQuizzesByTagsUseCase,
     UpdateQuizUseCase,
     DeleteQuizUseCase,
-    AddQuestionToQuizUseCase,
-    RemoveQuestionFromQuizUseCase,
-    DuplicateQuizUseCase,
   ],
 })
 export class QuizModule {}

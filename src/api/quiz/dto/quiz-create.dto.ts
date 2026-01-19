@@ -1,15 +1,29 @@
-import { IsNotEmpty, IsString, IsOptional, IsNumber, IsArray, ValidateNested } from "class-validator";
+import { IsNotEmpty, IsString, IsArray, ArrayMinSize, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 
-class QuizSettingsDto {
-    @IsNumber()
-    passing_score: number;
+class OptionDto {
+    @IsString()
+    @IsNotEmpty()
+    text: string;
+
+    @IsNotEmpty()
+    isCorrect: boolean;
 }
 
 export class QuizCreateDto {
     @IsString()
     @IsNotEmpty()
-    title: string;
+    content: string;
+
+    @IsArray()
+    @ArrayMinSize(2)
+    @ValidateNested({ each: true })
+    @Type(() => OptionDto)
+    options: OptionDto[];
+
+    @IsString()
+    @IsNotEmpty()
+    explanation: string;
 
     @IsString()
     @IsNotEmpty()
@@ -17,11 +31,5 @@ export class QuizCreateDto {
 
     @IsArray()
     @IsString({ each: true })
-    @IsOptional()
-    questions?: string[];
-
-    @ValidateNested()
-    @Type(() => QuizSettingsDto)
-    @IsOptional()
-    settings?: QuizSettingsDto;
+    tags: string[];
 }

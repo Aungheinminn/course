@@ -1,23 +1,33 @@
-import { IsOptional, IsString, IsNumber, IsArray, ValidateNested } from "class-validator";
+import { IsOptional, IsString, IsArray, ArrayMinSize, ValidateNested } from "class-validator";
 import { Type } from "class-transformer";
 
-class QuizSettingsDto {
-    @IsNumber()
-    passing_score: number;
+class OptionDto {
+    @IsString()
+    @IsOptional()
+    text: string;
+
+    @IsOptional()
+    isCorrect: boolean;
 }
 
 export class QuizUpdateDto {
     @IsString()
     @IsOptional()
-    title: string;
+    content: string;
+
+    @IsArray()
+    @ArrayMinSize(2)
+    @ValidateNested({ each: true })
+    @Type(() => OptionDto)
+    @IsOptional()
+    options: OptionDto[];
+
+    @IsString()
+    @IsOptional()
+    explanation: string;
 
     @IsArray()
     @IsString({ each: true })
     @IsOptional()
-    questions?: string[];
-
-    @ValidateNested()
-    @Type(() => QuizSettingsDto)
-    @IsOptional()
-    settings?: QuizSettingsDto;
+    tags: string[];
 }
